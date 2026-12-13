@@ -2,13 +2,13 @@
 
 **W = 4, K = 3, P = 1.** Sincronizare numai cu semafoare: POSIX (`sem_t`) pe Linux, `CreateSemaphore` pe Windows.
 
-| Fișier | Ce conține |
-|---|---|
-| `pod_v1.c`, `exec1_sens_opus.log`, `exec2_depasire_grea.log` | prima versiune (fără protecție la înfometare) și cele două execuții cerute |
-| `pod_linux.c`, `pod_linux`, `pod_linux.log` | versiunea finală pentru Linux: `gcc -O2 -Wall -pthread -o pod_linux pod_linux.c` |
-| `pod_windows.c`, `pod_windows.exe`, `pod_windows.log` | versiunea finală pentru Windows: `gcc -O2 -Wall -o pod_windows.exe pod_windows.c -lwinmm` |
+| Folder | Fișiere | Ce conțin |
+|---|---|---|
+| `linux/` | `pod_v1.c`, `exec1_sens_opus.log`, `exec2_depasire_grea.log` | prima versiune (fără protecție la înfometare) și cele două execuții cerute |
+| `linux/` | `pod_linux.c`, `pod_linux`, `pod_linux.log` | versiunea finală pentru Linux: `gcc -O2 -Wall -pthread -o pod_linux pod_linux.c` |
+| `windows/` | `pod_windows.c`, `pod_windows.exe`, `pod_windows.log` | versiunea finală pentru Windows: `gcc -O2 -Wall -o pod_windows.exe pod_windows.c -lwinmm` |
 
-Rulare: `./pod_linux [nr_masini] [fisier_log]` sau `pod_windows.exe [nr_masini] [fisier_log]` (implicit 60 de mașini).
+Rulare, din folderul versiunii: `./pod_linux [nr_masini] [fisier_log]` sau `pod_windows.exe [nr_masini] [fisier_log]` (implicit 60 de mașini).
 
 ## Ideea
 
