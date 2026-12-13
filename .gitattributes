@@ -1,0 +1,2 @@
+*.log text eol=lf
+*.c text eol=lf

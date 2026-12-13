@@ -10,6 +10,12 @@
 #define K_LIMIT 3
 #define P_LIMIT 1
 
+/* In medie soseste o masina la fiecare ARRIVAL_MS_PER_CAR ms. Daca masinile sosesc
+ * mult mai repede decat pot trece podul, ambele cozi ajung mai lungi decat K si
+ * regula f) nu mai poate fi respectata de niciun algoritm (ultima masina dintr-o
+ * coada vede intrand toate masinile din coada opusa). */
+#define ARRIVAL_MS_PER_CAR 50
+
 typedef struct Car {
     int id;
     char dir;
@@ -186,7 +192,7 @@ int main(int argc, char **argv) {
         cars[i].id = i + 1;
         cars[i].dir = (rand() % 2 == 0) ? 'N' : 'S';
         cars[i].weight = (rand() % 3) + 1;
-        cars[i].delay_ms = rand() % 250;
+        cars[i].delay_ms = rand() % (num_cars * ARRIVAL_MS_PER_CAR);
         cars[i].cross_ms = 5 + (rand() % 20);
         sem_init(&cars[i].wake_sem, 0, 0);
         pthread_create(&threads[i], NULL, car_thread, &cars[i]);
