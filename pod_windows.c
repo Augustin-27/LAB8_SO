@@ -23,7 +23,7 @@
  * mult mai repede decat pot trece podul, ambele cozi ajung mai lungi decat K si
  * regula f) nu mai poate fi respectata de niciun algoritm (ultima masina dintr-o
  * coada vede intrand toate masinile din coada opusa). */
-#define ARRIVAL_MS_PER_CAR 30
+#define ARRIVAL_MS_PER_CAR 50
 
 typedef struct Car {
     int id;
